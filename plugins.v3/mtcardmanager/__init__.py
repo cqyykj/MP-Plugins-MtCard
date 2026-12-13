@@ -97,7 +97,7 @@ class MtCardManager(_PluginBase):
     plugin_desc = ("M-Team 收藏卡管家：总览 / 重复卡挂单（三价对照防扫）/ 市场行情（手动确认买卡）/ "
                    "我的成交。只用 API Key，不用 Cookie。")
     plugin_icon = "Moviepilot_A.png"
-    plugin_version = "1.1.1"
+    plugin_version = "1.2.0"
     plugin_author = "cqyykj"
     author_url = "https://github.com/cqyykj/MP-Plugins-MtCard"
     plugin_config_prefix = "mtcardmanager_"
@@ -167,11 +167,13 @@ class MtCardManager(_PluginBase):
             ("/inventory", self.api_inventory, ["GET"]),
             ("/dup-plan", self.api_dup_plan, ["GET"]),
             ("/market", self.api_market, ["GET"]),
+            ("/market/list", self.api_market_list, ["GET"]),
             ("/orderbook", self.api_orderbook, ["GET"]),
             ("/config", self.api_config, ["GET"]),
             ("/myorders", self.api_myorders, ["GET"]),
             ("/mytrades", self.api_mytrades, ["GET"]),
             ("/sell", self.api_sell, ["POST"]),
+            ("/dump-plan", self.api_dump_plan, ["GET"]),
             ("/buy", self.api_buy, ["POST"]),
             ("/cancel", self.api_cancel, ["POST"]),
         ]
@@ -539,6 +541,78 @@ class MtCardManager(_PluginBase):
                                     and mine < g["lastTradePrice"])
         return self._ok(plan)
 
+    def api_market_list(self, rarity: str = "", sort: str = "",
+                        page: int = 1, page_size: int = 50,
+                        keyword: str = "") -> Dict[str, Any]:
+        """全市场行情列表（v1.2.0 新增）：无需搜索片名即可浏览。
+
+        站点 market/list 返回每个「片名+卡面+稀有度」变体的聚合行情：
+        lowestAsk 最低在售 / highestBid 最高求购 / last 最近成交 /
+        chg24h 24h 涨跌 / vol24h 24h 成交量 / spark7d 7 天走势。
+        站点不支持服务端排序，排序在本地做：
+        - "price_asc"  最低在售价升序（最便宜在前）
+        - "price_desc" 最低在售价降序
+        - "vol"        24h 成交量降序（最活跃在前）
+        - "chg"        24h 涨跌降序
+        - ""（默认）    站点原始序
+        """
+        page = max(1, int(page or 1))
+        page_size = min(100, max(1, int(page_size or 50)))
+        r = self._ptcard("/api/pt-card/market/list",
+                         {"pageNumber": page, "pageSize": page_size,
+                          **({"rarity": rarity} if rarity else {}),
+                          **({"keyword": keyword} if keyword else {})})
+        if not r["ok"]:
+            return self._fail(r["error"])
+        dd = r["data"] or {}
+        items = dd.get("data") or []
+        rows = []
+        for it in items:
+            variant = it.get("variant") or {}
+            try:
+                low = int(it["lowestAsk"]) if it.get("lowestAsk") else None
+            except (TypeError, ValueError):
+                low = None
+            try:
+                last = int(it["last"]) if it.get("last") else None
+            except (TypeError, ValueError):
+                last = None
+            try:
+                vol = int(it.get("vol24h") or 0)
+            except (TypeError, ValueError):
+                vol = 0
+            try:
+                chg = float(it.get("chg24h") or 0.0)
+            except (TypeError, ValueError):
+                chg = 0.0
+            rows.append({
+                "filmId": variant.get("filmId"),
+                "filmName": it.get("filmName"),
+                "title": it.get("title"),
+                "rarity": variant.get("rarity"),
+                "provenance": variant.get("provenance") or "real",
+                "year": it.get("year"),
+                "poster": it.get("poster"),
+                "lowestAsk": low, "last": last,
+                "highestBid": it.get("highestBid"),
+                "chg24h": chg, "vol24h": vol,
+                "spark7d": it.get("spark7d") or [],
+            })
+        s = (sort or "").strip()
+        if s == "price_asc":
+            rows.sort(key=lambda x: (x["lowestAsk"] is None, x["lowestAsk"] or 0))
+        elif s == "price_desc":
+            rows.sort(key=lambda x: (x["lowestAsk"] is None, -(x["lowestAsk"] or 0)))
+        elif s == "vol":
+            rows.sort(key=lambda x: -x["vol24h"])
+        elif s == "chg":
+            rows.sort(key=lambda x: -x["chg24h"])
+        return self._ok({
+            "rows": rows, "page": page, "pageSize": page_size,
+            "total": dd.get("total"), "totalPages": dd.get("totalPages"),
+            "sort": s, "rarity": rarity,
+        })
+
     def api_market(self, film_name: str = "", rarity: str = "") -> Dict[str, Any]:
         """市场行情：按片名搜在售挂单，并给出该片稀有度的真实成交对照。
 
@@ -637,12 +711,75 @@ class MtCardManager(_PluginBase):
                          "totalNet": round(total_net), "totalFee": round(total_fee)})
 
     def api_sell(self, card_id: int = None, net_price: int = None) -> Dict[str, Any]:
-        """挂单（写操作，前端已强制预览确认）。netPrice 为卖家实收，站点自动算挂牌价。"""
+        """挂单（写操作，前端已强制预览确认）。netPrice 为卖家实收，站点自动算挂牌价。
+
+        v1.2.0: 站点对连续挂单会返回 code=4「請求過於頻繁」，这里按
+        3/8/15 秒退避自动重试 3 次，避免批量挂单时逐张手动重试。
+        """
         if not card_id or not net_price or int(net_price) <= 0:
             return self._fail("card_id 与 net_price 必填且合法")
-        r = self._ptcard("/api/pt-card/market/sell",
-                         {"cardId": int(card_id), "netPrice": int(net_price)})
+        body = {"cardId": int(card_id), "netPrice": int(net_price)}
+        r = self._ptcard("/api/pt-card/market/sell", body)
+        # 站点限频重试：code=4 請求過於頻繁
+        delays = (3, 8, 15)
+        for wait in delays:
+            if r["ok"] or "頻繁" not in (r.get("error") or "") and "频繁" not in (r.get("error") or ""):
+                break
+            time.sleep(wait)
+            r = self._ptcard("/api/pt-card/market/sell", body)
         return self._ok(r["data"]) if r["ok"] else self._fail(r["error"])
+
+    def api_dump_plan(self) -> Dict[str, Any]:
+        """批量甩卡方案（v1.2.0 新增，只读不写）。
+
+        从库存找出「同片同稀有度已解锁的重复卡」，逐张查市场行情给出建议价：
+        - 有在售样本：netPrice ≈ 最低在售价 / 0.95 - 1（挂牌价压到全场最低）
+        - 无在售但有成交：按最近成交价下方挂
+        - 两者都无：按稀有度基准价，标记「无样本」
+        前端展示方案后由用户逐张确认调用 /sell，插件绝不自动批量挂。
+        """
+        inv = self._fetch_inventory()
+        groups: Dict[Tuple[str, str], List[dict]] = {}
+        for c in inv:
+            if not self._is_locked(c):
+                groups.setdefault(self._group_key(c), []).append(c)
+        plan = []
+        for (film_id, rarity), lst in groups.items():
+            if len(lst) < 2:
+                continue
+            titled = sorted(lst, key=lambda r: (r.get("title") != "薪王", r.get("title") or ""))
+            for card in titled[1:]:
+                film_name = card.get("filmName") or ""
+                # 查在售最低价（search 端点按片名+稀有度）
+                lowest, top3 = self._market_lowest(film_name, rarity)
+                # 查最近成交
+                trades = self._recent_trades(film_id, rarity,
+                                             card.get("provenance") or "real")
+                last_price = int(trades[0]["price"]) if trades else None
+                if lowest:
+                    net = max(1, int(lowest / (1 - FEE_RATE)) - 1)
+                    basis = f"低于当前最低在售 {lowest}"
+                elif last_price:
+                    net = max(1, int(last_price / (1 - FEE_RATE)) - 1)
+                    basis = f"低于最近成交 {last_price}"
+                else:
+                    net = {"N": 4410, "R": 8000, "SR": 15000,
+                           "SSR": 40000, "UR": 100000}.get(rarity, 4410)
+                    basis = "无市场样本，按基准价"
+                plan.append({
+                    "cardId": card.get("id"),
+                    "filmId": film_id,
+                    "filmName": film_name,
+                    "title": card.get("title"),
+                    "rarity": rarity,
+                    "marketLowest": lowest,
+                    "lastTrade": last_price,
+                    "suggestedNet": net,
+                    "suggestedList": int(net / (1 - FEE_RATE)),
+                    "basis": basis,
+                })
+        plan.sort(key=lambda g: (g["marketLowest"] is None, -(g["marketLowest"] or 0)))
+        return self._ok({"plan": plan, "count": len(plan)})
 
     def api_buy(self, order_id: int = None, film_id: str = "",
                 rarity: str = "", price: int = None) -> Dict[str, Any]:
