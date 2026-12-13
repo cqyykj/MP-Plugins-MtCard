@@ -97,7 +97,7 @@ class MtCardManager(_PluginBase):
     plugin_desc = ("M-Team 收藏卡管家：总览 / 重复卡挂单（三价对照防扫）/ 市场行情（手动确认买卡）/ "
                    "我的成交。只用 API Key，不用 Cookie。")
     plugin_icon = "Moviepilot_A.png"
-    plugin_version = "1.3.0"
+    plugin_version = "1.4.0"
     plugin_author = "cqyykj"
     author_url = "https://github.com/cqyykj/MP-Plugins-MtCard"
     plugin_config_prefix = "mtcardmanager_"
@@ -170,6 +170,8 @@ class MtCardManager(_PluginBase):
             ("/market/list", self.api_market_list, ["GET"]),
             ("/orderbook", self.api_orderbook, ["GET"]),
             ("/config", self.api_config, ["GET"]),
+            ("/settings", self.api_settings_get, ["GET"]),
+            ("/settings", self.api_settings_save, ["POST"]),
             ("/myorders", self.api_myorders, ["GET"]),
             ("/mytrades", self.api_mytrades, ["GET"]),
             ("/sell", self.api_sell, ["POST"]),
@@ -681,6 +683,38 @@ class MtCardManager(_PluginBase):
         """站点卡片参数：分解灰燼 / 开包成本（仅展示，插件不做自动分解/转蛋）。"""
         r = self._ptcard("/api/pt-card/config", {})
         return self._ok(r["data"]) if r["ok"] else self._fail(r["error"])
+
+    def api_settings_get(self) -> Dict[str, Any]:
+        """读插件设置（宿主持久化配置，init_plugin 启动时生效）。"""
+        cfg = self.get_config() or {}
+        return self._ok({
+            "enabled": bool(cfg.get("enabled")),
+            "sync_interval": self._safe_interval(cfg.get("sync_interval")),
+        })
+
+    def api_settings_save(self, enabled: bool = None, sync_interval: int = None) -> Dict[str, Any]:
+        """保存插件设置（前端设置页签调用），保存后立即生效。
+
+        合规约束：开关只控制插件自身行为状态，绝不写站点端任何配置。
+        """
+        cfg = self.get_config() or {}
+        if enabled is not None:
+            cfg["enabled"] = bool(enabled)
+        if sync_interval is not None:
+            cfg["sync_interval"] = self._safe_interval(sync_interval)
+        self.update_config(cfg)
+        # 立即生效：同步内存态（get_state / 前端刷新间隔读取的是同一份）
+        self.init_plugin(cfg)
+        return self.api_settings_get()
+
+    @staticmethod
+    def _safe_interval(v: Any) -> int:
+        """刷新间隔兜底：非法值回落 30 分钟。"""
+        try:
+            n = int(v)
+        except (TypeError, ValueError):
+            return 30
+        return n if n >= 0 else 30
 
     def api_myorders(self) -> Dict[str, Any]:
         """我的挂单：未成交未撤单的卖单 + 订单占用预警（上限约 61）。"""

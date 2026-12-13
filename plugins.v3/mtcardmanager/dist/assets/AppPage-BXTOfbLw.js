@@ -1,9 +1,12 @@
-import { _ as __mf_15, a as __mf_7, W as Workbench } from './Workbench-DCY15UYV.js';
+import { _ as __mf_15, a as __mf_7, W as Workbench } from './Workbench-BU8Z6fw3.js';
 
 const _sfc_main = {
-  __name: 'Page',
+  __name: 'AppPage',
   props: {
   api: { type: Object, default: () => ({}) },
+  navKey: { type: String, default: '' },
+  pluginId: { type: String, default: '' },
+  sourcePluginId: { type: String, default: '' },
 },
   emits: ['action', 'close'],
   setup(__props) {
