@@ -97,7 +97,7 @@ class MtCardManager(_PluginBase):
     plugin_desc = ("M-Team 收藏卡管家：总览 / 重复卡挂单（三价对照防扫）/ 市场行情（手动确认买卡）/ "
                    "我的成交。只用 API Key，不用 Cookie。")
     plugin_icon = "Moviepilot_A.png"
-    plugin_version = "1.2.0"
+    plugin_version = "1.3.0"
     plugin_author = "cqyykj"
     author_url = "https://github.com/cqyykj/MP-Plugins-MtCard"
     plugin_config_prefix = "mtcardmanager_"
@@ -720,13 +720,7 @@ class MtCardManager(_PluginBase):
             return self._fail("card_id 与 net_price 必填且合法")
         body = {"cardId": int(card_id), "netPrice": int(net_price)}
         r = self._ptcard("/api/pt-card/market/sell", body)
-        # 站点限频重试：code=4 請求過於頻繁
-        delays = (3, 8, 15)
-        for wait in delays:
-            if r["ok"] or "頻繁" not in (r.get("error") or "") and "频繁" not in (r.get("error") or ""):
-                break
-            time.sleep(wait)
-            r = self._ptcard("/api/pt-card/market/sell", body)
+        r = self._retry_rate_limited(r, self._ptcard, "/api/pt-card/market/sell", body)
         return self._ok(r["data"]) if r["ok"] else self._fail(r["error"])
 
     def api_dump_plan(self) -> Dict[str, Any]:
@@ -803,9 +797,29 @@ class MtCardManager(_PluginBase):
         r = self._ptcard("/api/pt-card/market/buy", body)
         return self._ok(r["data"]) if r["ok"] else self._fail(r["error"])
 
+    @staticmethod
+    def _retry_rate_limited(r: Dict[str, Any], call, *args) -> Dict[str, Any]:
+        """站点限频（code=4「請求過於頻繁」）退避重试，sell/cancel 共用。
+
+        Args:
+            r: 首次调用结果
+            call: 重试时再次调用的函数
+        Returns:
+            最终结果
+        """
+        for wait in (3, 8, 15):
+            if r.get("ok") or ("頻繁" not in (r.get("error") or "")
+                               and "频繁" not in (r.get("error") or "")):
+                return r
+            time.sleep(wait)
+            r = call(*args)
+        return r
+
     def api_cancel(self, order_id: int = None) -> Dict[str, Any]:
         """撤单（写操作，前端已强制预览确认；插件不做自动撤单）。"""
         if not order_id:
             return self._fail("order_id 必填")
-        r = self._ptcard("/api/pt-card/market/cancel", {"orderId": int(order_id)})
+        body = {"orderId": int(order_id)}
+        r = self._ptcard("/api/pt-card/market/cancel", body)
+        r = self._retry_rate_limited(r, self._ptcard, "/api/pt-card/market/cancel", body)
         return self._ok(r["data"]) if r["ok"] else self._fail(r["error"])

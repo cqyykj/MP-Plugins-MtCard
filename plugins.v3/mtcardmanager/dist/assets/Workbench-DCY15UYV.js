@@ -191,48 +191,105 @@ const _hoisted_15 = {
   key: 2,
   class: "text-center pa-6 text-medium-emphasis"
 };
-const _hoisted_16 = { class: "text-h6" };
-const _hoisted_17 = { class: "text-h6" };
+const _hoisted_16 = { class: "d-flex align-center mb-2" };
+const _hoisted_17 = {
+  class: "text-truncate",
+  style: {"max-width":"180px"}
+};
 const _hoisted_18 = { class: "text-caption" };
-const _hoisted_19 = { key: 0 };
-const _hoisted_20 = { class: "text-h6" };
-const _hoisted_21 = {
+const _hoisted_19 = {
   key: 2,
-  class: "text-medium-emphasis"
-};
-const _hoisted_22 = {
-  key: 0,
-  class: "text-center pa-4 text-medium-emphasis"
-};
-const _hoisted_23 = {
-  key: 0,
-  class: "text-center pa-4 text-medium-emphasis"
-};
-const _hoisted_24 = {
-  key: 1,
   class: "text-center pa-6 text-medium-emphasis"
 };
-const _hoisted_25 = { class: "text-h5" };
-const _hoisted_26 = { class: "text-h5" };
-const _hoisted_27 = { class: "text-h5" };
-const _hoisted_28 = { class: "text-caption text-medium-emphasis" };
-const _hoisted_29 = {
+const _hoisted_20 = {
   key: 0,
-  class: "text-caption"
-};
-const _hoisted_30 = {
-  key: 1,
   class: "text-caption text-medium-emphasis"
 };
-const _hoisted_31 = { class: "font-weight-bold" };
-const _hoisted_32 = {
+const _hoisted_21 = {
+  key: 0,
+  class: "text-success"
+};
+const _hoisted_22 = {
+  key: 1,
+  class: "text-error"
+};
+const _hoisted_23 = {
   key: 2,
   class: "text-medium-emphasis"
+};
+const _hoisted_24 = {
+  key: 0,
+  class: "d-flex align-center justify-center pa-2"
+};
+const _hoisted_25 = { class: "text-caption mx-2" };
+const _hoisted_26 = { class: "text-h6" };
+const _hoisted_27 = { class: "text-h6" };
+const _hoisted_28 = { class: "text-caption" };
+const _hoisted_29 = { key: 0 };
+const _hoisted_30 = { class: "text-h6" };
+const _hoisted_31 = {
+  key: 2,
+  class: "text-medium-emphasis"
+};
+const _hoisted_32 = {
+  key: 0,
+  class: "text-center pa-4 text-medium-emphasis"
 };
 const _hoisted_33 = {
   key: 0,
+  class: "text-center pa-4 text-medium-emphasis"
+};
+const _hoisted_34 = {
+  key: 1,
+  class: "text-center pa-6 text-medium-emphasis"
+};
+const _hoisted_35 = { class: "text-h5" };
+const _hoisted_36 = { class: "text-h5" };
+const _hoisted_37 = { class: "text-h5" };
+const _hoisted_38 = { class: "text-caption text-medium-emphasis" };
+const _hoisted_39 = {
+  key: 0,
+  class: "text-caption"
+};
+const _hoisted_40 = {
+  key: 1,
+  class: "text-caption text-medium-emphasis"
+};
+const _hoisted_41 = { class: "font-weight-bold" };
+const _hoisted_42 = {
+  key: 2,
+  class: "text-medium-emphasis"
+};
+const _hoisted_43 = {
+  key: 0,
   class: "text-caption text-warning mt-2"
 };
+const _hoisted_44 = { class: "text-caption text-medium-emphasis mb-3" };
+const _hoisted_45 = {
+  key: 0,
+  class: "text-center pa-6"
+};
+const _hoisted_46 = { class: "text-h6" };
+const _hoisted_47 = { class: "text-h6" };
+const _hoisted_48 = { class: "text-h6" };
+const _hoisted_49 = {
+  key: 2,
+  class: "text-medium-emphasis"
+};
+const _hoisted_50 = {
+  key: 0,
+  class: "text-caption text-medium-emphasis mb-3"
+};
+const _hoisted_51 = { class: "text-caption" };
+const _hoisted_52 = {
+  key: 2,
+  class: "text-caption text-medium-emphasis"
+};
+const _hoisted_53 = {
+  key: 2,
+  class: "text-center pa-6 text-medium-emphasis"
+};
+const _hoisted_54 = { class: "text-caption" };
 
 
 const _sfc_main = {
@@ -269,6 +326,29 @@ const marketRarity = __mf_2('');
 const marketData = __mf_2(null);
 const marketSearched = __mf_2(false);
 const marketLoading = __mf_2(false);
+
+// 全市场行情列表（免搜索直出）
+const mlist = __mf_2({ rows: [], page: 1, totalPages: 1, total: 0 });
+const mlistLoading = __mf_2(false);
+const mlistSort = __mf_2('price_asc');
+const mlistRarity = __mf_2('');
+const mlistLoaded = __mf_2(false);
+
+// 我的挂单页
+const ordersLoading = __mf_2(false);
+const ordersQuery = __mf_2('');
+const ordersLoaded = __mf_2(false);
+
+// 详情弹窗
+const detailVisible = __mf_2(false);
+const detailLoading = __mf_2(false);
+const detailRow = __mf_2(null);
+const detailData = __mf_2(null);
+const detailLoadingId = __mf_2('');
+
+// 撤单确认
+const cancelVisible = __mf_2(false);
+const cancelRow = __mf_2(null);
 
 // 确认弹窗
 const confirmVisible = __mf_2(false);
@@ -318,6 +398,13 @@ const rarityList = __mf_6(() => {
 });
 const dupGroupCount = __mf_6(() => dupGroups.value.length);
 const dupSellable = __mf_6(() => dupGroups.value.reduce((s, g) => s + (g.sellCount || 0), 0));
+const filteredOrders = __mf_6(() => {
+  const q = (ordersQuery.value || '').trim().toLowerCase();
+  const list = myOrders.value?.orders || [];
+  if (!q) return list
+  return list.filter(o => (o.filmName || '').toLowerCase().includes(q)
+    || (o.title || '').toLowerCase().includes(q))
+});
 const filteredDup = __mf_6(() => {
   let list = dupGroups.value;
   if (dupFilter.value === 'dup') return list
@@ -356,8 +443,14 @@ async function loadDup() {
     else notify(r?.message || '重复卡加载失败', 'error');
   } finally { dupLoading.value = false; }
 }
-async function loadMyOrders() {
-  try { const r = await req('myorders'); if (r?.success) myOrders.value = r.data; } catch {}
+async function loadMyOrders(manual = false) {
+  if (manual) ordersLoading.value = true;
+  try {
+    const r = await req('myorders');
+    if (r?.success) myOrders.value = r.data;
+    else if (manual) notify(r?.message || '挂单加载失败', 'error');
+    ordersLoaded.value = true;
+  } finally { if (manual) ordersLoading.value = false; }
 }
 async function loadTrades() {
   tradesLoading.value = true;
@@ -379,6 +472,40 @@ async function loadMarket() {
     else { marketData.value = null; notify(r?.message || '行情加载失败', 'error'); }
   } finally { marketLoading.value = false; }
 }
+// 全市场行情列表（免搜索直出；切到行情页签时自动加载）
+async function loadMlist(page = 1) {
+  mlistLoading.value = true;
+  try {
+    const parts = [`page=${page}`, `page_size=30`, `sort=${mlistSort.value || ''}`];
+    if (mlistRarity.value) parts.push(`rarity=${encodeURIComponent(mlistRarity.value)}`);
+    const r = await req(`market/list?${parts.join('&')}`);
+    if (r?.success) mlist.value = r.data;
+    else notify(r?.message || '全市场行情加载失败', 'error');
+  } finally { mlistLoading.value = false; }
+}
+// 从全市场列表点「详情」：弹窗展示单片深度行情（带加载态，避免「点了没反应」）
+function rowId(r) { return `${r.filmId}|${r.rarity}` }
+async function openDetail(row) {
+  detailRow.value = row;
+  detailData.value = null;
+  detailVisible.value = true;
+  detailLoading.value = true;
+  detailLoadingId.value = rowId(row);
+  try {
+    const q = encodeURIComponent(row.filmName || '');
+    const rv = encodeURIComponent(row.rarity || '');
+    const r = await req(`market?film_name=${q}&rarity=${rv}`);
+    if (r?.success) detailData.value = r.data;
+    else notify(r?.message || '行情加载失败', 'error');
+  } finally {
+    detailLoading.value = false;
+    detailLoadingId.value = '';
+  }
+}
+__mf_18(tab, (v) => {
+  if (v === 'market' && !mlistLoaded.value) { mlistLoaded.value = true; loadMlist(1); }
+  if (v === 'orders' && !ordersLoaded.value) loadMyOrders(true);
+});
 function goDup() { tab.value = 'dup'; if (!dupGroups.value.length) loadDup(); }
 
 // 挂单
@@ -416,6 +543,20 @@ async function doReprice() {
     repriceVisible.value = false;
     notify(`撤单改价完成：成功 ${ok}${fails.length ? `，失败 ${fails.length}` : ''}`, fails.length ? 'warning' : 'success');
     await loadDup();
+  } finally { pending.value = false; }
+}
+
+// 撤单（我的挂单页，逐张）
+function previewCancel(o) { cancelRow.value = o; cancelVisible.value = true; }
+async function doCancel() {
+  pending.value = true;
+  try {
+    const r = await req('cancel', 'post', { order_id: cancelRow.value.orderId });
+    if (r?.success) {
+      notify(`已撤单：${cancelRow.value.filmName}（${fmt(cancelRow.value.price)}）`);
+      cancelVisible.value = false;
+      await loadMyOrders(true);
+    } else notify(`撤单失败：${r?.message || '未知错误'}`, 'error');
   } finally { pending.value = false; }
 }
 
@@ -478,6 +619,7 @@ return (_ctx, _cache) => {
   const _component_v_card_text = __mf_17("v-card-text");
   const _component_v_card_actions = __mf_17("v-card-actions");
   const _component_v_dialog = __mf_17("v-dialog");
+  const _component_v_progress_circular = __mf_17("v-progress-circular");
   const _component_v_snackbar = __mf_17("v-snackbar");
   const _component_v_container = __mf_17("v-container");
 
@@ -503,31 +645,37 @@ return (_ctx, _cache) => {
       }, {
         default: __mf_19(() => [
           __mf_12(_component_v_tab, { value: "overview" }, {
-            default: __mf_19(() => [...(_cache[13] || (_cache[13] = [
+            default: __mf_19(() => [...(_cache[26] || (_cache[26] = [
               __mf_11("总览", -1)
             ]))]),
             _: 1
           }),
           __mf_12(_component_v_tab, { value: "dup" }, {
-            default: __mf_19(() => [...(_cache[14] || (_cache[14] = [
+            default: __mf_19(() => [...(_cache[27] || (_cache[27] = [
               __mf_11("重复卡挂单", -1)
             ]))]),
             _: 1
           }),
+          __mf_12(_component_v_tab, { value: "orders" }, {
+            default: __mf_19(() => [...(_cache[28] || (_cache[28] = [
+              __mf_11("我的挂单", -1)
+            ]))]),
+            _: 1
+          }),
           __mf_12(_component_v_tab, { value: "market" }, {
-            default: __mf_19(() => [...(_cache[15] || (_cache[15] = [
+            default: __mf_19(() => [...(_cache[29] || (_cache[29] = [
               __mf_11("市场行情", -1)
             ]))]),
             _: 1
           }),
           __mf_12(_component_v_tab, { value: "trades" }, {
-            default: __mf_19(() => [...(_cache[16] || (_cache[16] = [
+            default: __mf_19(() => [...(_cache[30] || (_cache[30] = [
               __mf_11("我的成交", -1)
             ]))]),
             _: 1
           }),
           __mf_12(_component_v_tab, { value: "settings" }, {
-            default: __mf_19(() => [...(_cache[17] || (_cache[17] = [
+            default: __mf_19(() => [...(_cache[31] || (_cache[31] = [
               __mf_11("设置", -1)
             ]))]),
             _: 1
@@ -537,7 +685,7 @@ return (_ctx, _cache) => {
       }, 8, ["modelValue"]),
       __mf_12(_component_v_window, {
         modelValue: tab.value,
-        "onUpdate:modelValue": _cache[5] || (_cache[5] = $event => ((tab).value = $event)),
+        "onUpdate:modelValue": _cache[14] || (_cache[14] = $event => ((tab).value = $event)),
         class: "mt-3"
       }, {
         default: __mf_19(() => [
@@ -558,7 +706,7 @@ return (_ctx, _cache) => {
                   loading: overviewLoading.value,
                   onClick: refreshOverview
                 }, {
-                  default: __mf_19(() => [...(_cache[18] || (_cache[18] = [
+                  default: __mf_19(() => [...(_cache[32] || (_cache[32] = [
                     __mf_11(" 手动刷新 ", -1)
                   ]))]),
                   _: 1
@@ -599,7 +747,7 @@ return (_ctx, _cache) => {
                     class: "pa-3 mt-3"
                   }, {
                     default: __mf_19(() => [
-                      _cache[19] || (_cache[19] = __mf_10("div", { class: "text-subtitle-2 mb-2" }, "稀有度分布（卡册进度）", -1)),
+                      _cache[33] || (_cache[33] = __mf_10("div", { class: "text-subtitle-2 mb-2" }, "稀有度分布（卡册进度）", -1)),
                       (__mf_15(true), __mf_9(__mf_5, null, __mf_16(rarityList.value, (rv) => {
                         return (__mf_15(), __mf_9("div", {
                           key: rv.rarity,
@@ -627,7 +775,7 @@ return (_ctx, _cache) => {
                 default: __mf_19(() => [
                   __mf_10("div", _hoisted_8, [
                     __mf_10("div", null, [
-                      _cache[20] || (_cache[20] = __mf_10("div", { class: "text-subtitle-2" }, "重复卡摘要", -1)),
+                      _cache[34] || (_cache[34] = __mf_10("div", { class: "text-subtitle-2" }, "重复卡摘要", -1)),
                       (dupSummaryLoaded.value)
                         ? (__mf_15(), __mf_9("div", _hoisted_9, __mf_4(dupGroupCount.value) + " 组重复 · 可卖 " + __mf_4(dupSellable.value) + " 张（同片同稀有度留1张，优先薪王） ", 1))
                         : (__mf_15(), __mf_9("div", _hoisted_10, "切到「重复卡挂单」页签自动统计"))
@@ -637,7 +785,7 @@ return (_ctx, _cache) => {
                       variant: "text",
                       onClick: goDup
                     }, {
-                      default: __mf_19(() => [...(_cache[21] || (_cache[21] = [
+                      default: __mf_19(() => [...(_cache[35] || (_cache[35] = [
                         __mf_11("查看重复卡 →", -1)
                       ]))]),
                       _: 1
@@ -673,7 +821,7 @@ return (_ctx, _cache) => {
                       value: "all",
                       size: "small"
                     }, {
-                      default: __mf_19(() => [...(_cache[22] || (_cache[22] = [
+                      default: __mf_19(() => [...(_cache[36] || (_cache[36] = [
                         __mf_11("全部", -1)
                       ]))]),
                       _: 1
@@ -682,7 +830,7 @@ return (_ctx, _cache) => {
                       value: "dup",
                       size: "small"
                     }, {
-                      default: __mf_19(() => [...(_cache[23] || (_cache[23] = [
+                      default: __mf_19(() => [...(_cache[37] || (_cache[37] = [
                         __mf_11("仅重复", -1)
                       ]))]),
                       _: 1
@@ -691,7 +839,7 @@ return (_ctx, _cache) => {
                       value: "listed",
                       size: "small"
                     }, {
-                      default: __mf_19(() => [...(_cache[24] || (_cache[24] = [
+                      default: __mf_19(() => [...(_cache[38] || (_cache[38] = [
                         __mf_11("已挂单", -1)
                       ]))]),
                       _: 1
@@ -700,7 +848,7 @@ return (_ctx, _cache) => {
                       value: "sold",
                       size: "small"
                     }, {
-                      default: __mf_19(() => [...(_cache[25] || (_cache[25] = [
+                      default: __mf_19(() => [...(_cache[39] || (_cache[39] = [
                         __mf_11("已成交", -1)
                       ]))]),
                       _: 1
@@ -715,7 +863,7 @@ return (_ctx, _cache) => {
                   loading: dupLoading.value,
                   onClick: loadDup
                 }, {
-                  default: __mf_19(() => [...(_cache[26] || (_cache[26] = [
+                  default: __mf_19(() => [...(_cache[40] || (_cache[40] = [
                     __mf_11("刷新", -1)
                   ]))]),
                   _: 1
@@ -731,7 +879,7 @@ return (_ctx, _cache) => {
                     density: "compact"
                   }, {
                     default: __mf_19(() => [
-                      _cache[27] || (_cache[27] = __mf_10("thead", null, [
+                      _cache[41] || (_cache[41] = __mf_10("thead", null, [
                         __mf_10("tr", null, [
                           __mf_10("th", null, "片名"),
                           __mf_10("th", null, "稀有度"),
@@ -822,6 +970,116 @@ return (_ctx, _cache) => {
             ]),
             _: 1
           }),
+          __mf_12(_component_v_window_item, { value: "orders" }, {
+            default: __mf_19(() => [
+              __mf_12(_component_v_alert, {
+                type: "info",
+                variant: "tonal",
+                class: "mb-3",
+                density: "compact",
+                text: "站点全部未成交挂单。可逐张撤单；也可按片名撤单改价（撤下按建议价重挂）。挂单上限约 61。"
+              }),
+              __mf_10("div", _hoisted_16, [
+                __mf_12(_component_v_text_field, {
+                  modelValue: ordersQuery.value,
+                  "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => ((ordersQuery).value = $event)),
+                  label: "按片名过滤",
+                  density: "compact",
+                  "hide-details": "",
+                  clearable: "",
+                  style: {"max-width":"220px"}
+                }, null, 8, ["modelValue"]),
+                __mf_12(_component_v_chip, {
+                  size: "small",
+                  class: "ml-3",
+                  variant: "tonal",
+                  color: myOrders.value?.orderLimitWarn ? 'warning' : 'default'
+                }, {
+                  default: __mf_19(() => [
+                    __mf_11(__mf_4(myOrders.value?.total ?? (ordersLoading.value ? '…' : '—')) + " / 约61 ", 1)
+                  ]),
+                  _: 1
+                }, 8, ["color"]),
+                __mf_12(_component_v_spacer),
+                __mf_12(_component_v_btn, {
+                  size: "x-small",
+                  variant: "tonal",
+                  loading: ordersLoading.value,
+                  onClick: _cache[3] || (_cache[3] = $event => (loadMyOrders(true)))
+                }, {
+                  default: __mf_19(() => [...(_cache[42] || (_cache[42] = [
+                    __mf_11("刷新", -1)
+                  ]))]),
+                  _: 1
+                }, 8, ["loading"])
+              ]),
+              (ordersLoading.value)
+                ? (__mf_15(), __mf_7(_component_v_progress_linear, {
+                    key: 0,
+                    indeterminate: ""
+                  }))
+                : (__mf_15(), __mf_7(_component_v_table, {
+                    key: 1,
+                    density: "compact"
+                  }, {
+                    default: __mf_19(() => [
+                      _cache[44] || (_cache[44] = __mf_10("thead", null, [
+                        __mf_10("tr", null, [
+                          __mf_10("th", null, "片名"),
+                          __mf_10("th", null, "稀有度"),
+                          __mf_10("th", null, "称号"),
+                          __mf_10("th", null, "挂价"),
+                          __mf_10("th", null, "挂单时间"),
+                          __mf_10("th", null, "操作")
+                        ])
+                      ], -1)),
+                      __mf_10("tbody", null, [
+                        (__mf_15(true), __mf_9(__mf_5, null, __mf_16(filteredOrders.value, (o) => {
+                          return (__mf_15(), __mf_9("tr", {
+                            key: o.orderId
+                          }, [
+                            __mf_10("td", _hoisted_17, __mf_4(o.filmName), 1),
+                            __mf_10("td", null, [
+                              __mf_12(_component_v_chip, {
+                                size: "x-small",
+                                variant: "tonal",
+                                color: rarityColor(o.rarity)
+                              }, {
+                                default: __mf_19(() => [
+                                  __mf_11(__mf_4(o.rarity), 1)
+                                ]),
+                                _: 2
+                              }, 1032, ["color"])
+                            ]),
+                            __mf_10("td", null, __mf_4(o.title || '—'), 1),
+                            __mf_10("td", null, __mf_4(fmt(o.price)), 1),
+                            __mf_10("td", _hoisted_18, __mf_4(o.createdDate || '—'), 1),
+                            __mf_10("td", null, [
+                              __mf_12(_component_v_btn, {
+                                size: "x-small",
+                                color: "warning",
+                                variant: "text",
+                                loading: pending.value,
+                                onClick: $event => (previewCancel(o))
+                              }, {
+                                default: __mf_19(() => [...(_cache[43] || (_cache[43] = [
+                                  __mf_11("撤单", -1)
+                                ]))]),
+                                _: 1
+                              }, 8, ["loading", "onClick"])
+                            ])
+                          ]))
+                        }), 128))
+                      ])
+                    ]),
+                    _: 1
+                  })),
+              (!ordersLoading.value && !filteredOrders.value.length)
+                ? (__mf_15(), __mf_9("div", _hoisted_19, __mf_4(myOrders.value ? '无在售挂单' : '打开本页自动加载'), 1))
+                : __mf_8("", true)
+            ]),
+            _: 1
+          }),
           __mf_12(_component_v_window_item, { value: "market" }, {
             default: __mf_19(() => [
               __mf_12(_component_v_alert, {
@@ -831,6 +1089,157 @@ return (_ctx, _cache) => {
                 density: "compact",
                 text: "挂价可能是虚高/玩笑价，无真实成交会标注。买卡为手动确认版：选中在售挂单→二次确认→才下单，绝不自动买。"
               }),
+              __mf_12(_component_v_card, {
+                variant: "outlined",
+                class: "mb-3"
+              }, {
+                default: __mf_19(() => [
+                  __mf_12(_component_v_card_title, { class: "text-subtitle-2 py-2 d-flex align-center" }, {
+                    default: __mf_19(() => [
+                      _cache[45] || (_cache[45] = __mf_11(" 全市场行情 ", -1)),
+                      __mf_12(_component_v_chip, {
+                        size: "x-small",
+                        class: "ml-2",
+                        variant: "tonal"
+                      }, {
+                        default: __mf_19(() => [
+                          __mf_11(__mf_4(mlist.value.total ?? '—') + " 个变体", 1)
+                        ]),
+                        _: 1
+                      }),
+                      __mf_12(_component_v_spacer),
+                      __mf_12(_component_v_select, {
+                        modelValue: mlistSort.value,
+                        "onUpdate:modelValue": [
+                          _cache[4] || (_cache[4] = $event => ((mlistSort).value = $event)),
+                          _cache[5] || (_cache[5] = $event => (loadMlist(1)))
+                        ],
+                        items: [
+              {title: '最低在售 ↑', value: 'price_asc'},
+              {title: '最低在售 ↓', value: 'price_desc'},
+              {title: '24h 成交量', value: 'vol'},
+              {title: '24h 涨跌', value: 'chg'},
+            ],
+                        label: "排序",
+                        density: "compact",
+                        "hide-details": "",
+                        style: {"max-width":"150px"}
+                      }, null, 8, ["modelValue"]),
+                      __mf_12(_component_v_select, {
+                        modelValue: mlistRarity.value,
+                        "onUpdate:modelValue": [
+                          _cache[6] || (_cache[6] = $event => ((mlistRarity).value = $event)),
+                          _cache[7] || (_cache[7] = $event => (loadMlist(1)))
+                        ],
+                        items: rarityOptions,
+                        label: "稀有度",
+                        density: "compact",
+                        "hide-details": "",
+                        clearable: "",
+                        style: {"max-width":"110px"},
+                        class: "ml-2"
+                      }, null, 8, ["modelValue"]),
+                      __mf_12(_component_v_btn, {
+                        icon: "mdi-refresh",
+                        size: "x-small",
+                        variant: "text",
+                        class: "ml-2",
+                        loading: mlistLoading.value,
+                        onClick: _cache[8] || (_cache[8] = $event => (loadMlist()))
+                      }, null, 8, ["loading"])
+                    ]),
+                    _: 1
+                  }),
+                  __mf_12(_component_v_table, { density: "compact" }, {
+                    default: __mf_19(() => [
+                      _cache[47] || (_cache[47] = __mf_10("thead", null, [
+                        __mf_10("tr", null, [
+                          __mf_10("th", null, "片名"),
+                          __mf_10("th", null, "称号"),
+                          __mf_10("th", null, "稀有度"),
+                          __mf_10("th", null, "最低在售"),
+                          __mf_10("th", null, "最近成交"),
+                          __mf_10("th", null, "24h量"),
+                          __mf_10("th", null, "24h涨跌"),
+                          __mf_10("th", null, "操作")
+                        ])
+                      ], -1)),
+                      __mf_10("tbody", null, [
+                        (__mf_15(true), __mf_9(__mf_5, null, __mf_16(mlist.value.rows, (r, i) => {
+                          return (__mf_15(), __mf_9("tr", { key: i }, [
+                            __mf_10("td", null, [
+                              __mf_11(__mf_4(r.filmName), 1),
+                              (r.year)
+                                ? (__mf_15(), __mf_9("span", _hoisted_20, " (" + __mf_4(r.year) + ")", 1))
+                                : __mf_8("", true)
+                            ]),
+                            __mf_10("td", null, __mf_4(r.title || '—'), 1),
+                            __mf_10("td", null, [
+                              __mf_12(_component_v_chip, {
+                                size: "x-small",
+                                variant: "tonal"
+                              }, {
+                                default: __mf_19(() => [
+                                  __mf_11(__mf_4(r.rarity), 1)
+                                ]),
+                                _: 2
+                              }, 1024)
+                            ]),
+                            __mf_10("td", null, __mf_4(r.lowestAsk ? fmt(r.lowestAsk) : '—'), 1),
+                            __mf_10("td", null, __mf_4(r.last ? fmt(r.last) : '—'), 1),
+                            __mf_10("td", null, __mf_4(r.vol24h || '—'), 1),
+                            __mf_10("td", null, [
+                              (r.chg24h > 0)
+                                ? (__mf_15(), __mf_9("span", _hoisted_21, "+" + __mf_4(r.chg24h) + "%", 1))
+                                : (r.chg24h < 0)
+                                  ? (__mf_15(), __mf_9("span", _hoisted_22, __mf_4(r.chg24h) + "%", 1))
+                                  : (__mf_15(), __mf_9("span", _hoisted_23, "0%"))
+                            ]),
+                            __mf_10("td", null, [
+                              __mf_12(_component_v_btn, {
+                                size: "x-small",
+                                variant: "tonal",
+                                color: "primary",
+                                loading: detailLoadingId.value === rowId(r),
+                                onClick: $event => (openDetail(r))
+                              }, {
+                                default: __mf_19(() => [...(_cache[46] || (_cache[46] = [
+                                  __mf_11("详情", -1)
+                                ]))]),
+                                _: 1
+                              }, 8, ["loading", "onClick"])
+                            ])
+                          ]))
+                        }), 128))
+                      ])
+                    ]),
+                    _: 1
+                  }),
+                  (mlist.value.totalPages > 1)
+                    ? (__mf_15(), __mf_9("div", _hoisted_24, [
+                        __mf_12(_component_v_btn, {
+                          icon: "mdi-chevron-left",
+                          size: "x-small",
+                          variant: "text",
+                          disabled: mlist.value.page <= 1,
+                          loading: mlistLoading.value,
+                          onClick: _cache[9] || (_cache[9] = $event => (loadMlist(mlist.value.page - 1)))
+                        }, null, 8, ["disabled", "loading"]),
+                        __mf_10("span", _hoisted_25, __mf_4(mlist.value.page) + " / " + __mf_4(mlist.value.totalPages), 1),
+                        __mf_12(_component_v_btn, {
+                          icon: "mdi-chevron-right",
+                          size: "x-small",
+                          variant: "text",
+                          disabled: mlist.value.page >= mlist.value.totalPages,
+                          loading: mlistLoading.value,
+                          onClick: _cache[10] || (_cache[10] = $event => (loadMlist(mlist.value.page + 1)))
+                        }, null, 8, ["disabled", "loading"])
+                      ]))
+                    : __mf_8("", true)
+                ]),
+                _: 1
+              }),
+              __mf_12(_component_v_divider, { class: "my-3" }),
               __mf_12(_component_v_row, {
                 class: "mb-2",
                 align: "center"
@@ -843,8 +1252,8 @@ return (_ctx, _cache) => {
                     default: __mf_19(() => [
                       __mf_12(_component_v_text_field, {
                         modelValue: marketQuery.value,
-                        "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => ((marketQuery).value = $event)),
-                        label: "搜索片名",
+                        "onUpdate:modelValue": _cache[11] || (_cache[11] = $event => ((marketQuery).value = $event)),
+                        label: "搜索单片行情",
                         density: "compact",
                         "hide-details": "",
                         onKeyup: __mf_1(loadMarket, ["enter"])
@@ -859,7 +1268,7 @@ return (_ctx, _cache) => {
                     default: __mf_19(() => [
                       __mf_12(_component_v_select, {
                         modelValue: marketRarity.value,
-                        "onUpdate:modelValue": _cache[3] || (_cache[3] = $event => ((marketRarity).value = $event)),
+                        "onUpdate:modelValue": _cache[12] || (_cache[12] = $event => ((marketRarity).value = $event)),
                         items: rarityOptions,
                         label: "稀有度",
                         density: "compact",
@@ -877,8 +1286,8 @@ return (_ctx, _cache) => {
                         loading: marketLoading.value,
                         onClick: loadMarket
                       }, {
-                        default: __mf_19(() => [...(_cache[28] || (_cache[28] = [
-                          __mf_11("搜索行情", -1)
+                        default: __mf_19(() => [...(_cache[48] || (_cache[48] = [
+                          __mf_11("查该片", -1)
                         ]))]),
                         _: 1
                       }, 8, ["loading"])
@@ -902,8 +1311,8 @@ return (_ctx, _cache) => {
                               class: "text-center pa-2"
                             }, {
                               default: __mf_19(() => [
-                                __mf_10("div", _hoisted_16, __mf_4(fmt(marketData.value.lowestAsk)), 1),
-                                _cache[29] || (_cache[29] = __mf_10("div", { class: "text-caption" }, "最低挂价", -1))
+                                __mf_10("div", _hoisted_26, __mf_4(fmt(marketData.value.lowestAsk)), 1),
+                                _cache[49] || (_cache[49] = __mf_10("div", { class: "text-caption" }, "最低挂价", -1))
                               ]),
                               _: 1
                             })
@@ -920,11 +1329,11 @@ return (_ctx, _cache) => {
                               class: "text-center pa-2"
                             }, {
                               default: __mf_19(() => [
-                                __mf_10("div", _hoisted_17, __mf_4(marketData.value.hasRealTrades ? fmt(marketData.value.lastTradePrice) : '无'), 1),
-                                __mf_10("div", _hoisted_18, [
-                                  _cache[30] || (_cache[30] = __mf_11("近期成交价", -1)),
+                                __mf_10("div", _hoisted_27, __mf_4(marketData.value.hasRealTrades ? fmt(marketData.value.lastTradePrice) : '无'), 1),
+                                __mf_10("div", _hoisted_28, [
+                                  _cache[50] || (_cache[50] = __mf_11("近期成交价", -1)),
                                   (marketData.value.matchedRarity)
-                                    ? (__mf_15(), __mf_9("span", _hoisted_19, " · " + __mf_4(marketData.value.matchedRarity), 1))
+                                    ? (__mf_15(), __mf_9("span", _hoisted_29, " · " + __mf_4(marketData.value.matchedRarity), 1))
                                     : __mf_8("", true)
                                 ])
                               ]),
@@ -943,8 +1352,8 @@ return (_ctx, _cache) => {
                               class: "text-center pa-2"
                             }, {
                               default: __mf_19(() => [
-                                __mf_10("div", _hoisted_20, __mf_4(marketData.value.totalOrders ?? '—'), 1),
-                                _cache[31] || (_cache[31] = __mf_10("div", { class: "text-caption" }, "挂单总数", -1))
+                                __mf_10("div", _hoisted_30, __mf_4(marketData.value.totalOrders ?? '—'), 1),
+                                _cache[51] || (_cache[51] = __mf_10("div", { class: "text-caption" }, "挂单总数", -1))
                               ]),
                               _: 1
                             })
@@ -961,7 +1370,7 @@ return (_ctx, _cache) => {
                       default: __mf_19(() => [
                         __mf_12(_component_v_card_title, { class: "text-subtitle-2 py-2" }, {
                           default: __mf_19(() => [
-                            _cache[33] || (_cache[33] = __mf_11("在售挂单（ask） ", -1)),
+                            _cache[53] || (_cache[53] = __mf_11("在售挂单（ask） ", -1)),
                             (!marketData.value.hasRealTrades)
                               ? (__mf_15(), __mf_7(_component_v_chip, {
                                   key: 0,
@@ -969,7 +1378,7 @@ return (_ctx, _cache) => {
                                   color: "warning",
                                   class: "ml-2"
                                 }, {
-                                  default: __mf_19(() => [...(_cache[32] || (_cache[32] = [
+                                  default: __mf_19(() => [...(_cache[52] || (_cache[52] = [
                                     __mf_11("无真实成交", -1)
                                   ]))]),
                                   _: 1
@@ -980,7 +1389,7 @@ return (_ctx, _cache) => {
                         }),
                         __mf_12(_component_v_table, { density: "compact" }, {
                           default: __mf_19(() => [
-                            _cache[37] || (_cache[37] = __mf_10("thead", null, [
+                            _cache[57] || (_cache[57] = __mf_10("thead", null, [
                               __mf_10("tr", null, [
                                 __mf_10("th", null, "价格"),
                                 __mf_10("th", null, "稀有度"),
@@ -1003,7 +1412,7 @@ return (_ctx, _cache) => {
                                           color: "warning",
                                           variant: "tonal"
                                         }, {
-                                          default: __mf_19(() => [...(_cache[34] || (_cache[34] = [
+                                          default: __mf_19(() => [...(_cache[54] || (_cache[54] = [
                                             __mf_11("高于最近成交", -1)
                                           ]))]),
                                           _: 1
@@ -1015,12 +1424,12 @@ return (_ctx, _cache) => {
                                             color: "success",
                                             variant: "tonal"
                                           }, {
-                                            default: __mf_19(() => [...(_cache[35] || (_cache[35] = [
+                                            default: __mf_19(() => [...(_cache[55] || (_cache[55] = [
                                               __mf_11("低于/等于成交", -1)
                                             ]))]),
                                             _: 1
                                           }))
-                                        : (__mf_15(), __mf_9("span", _hoisted_21, "无成交参考"))
+                                        : (__mf_15(), __mf_9("span", _hoisted_31, "无成交参考"))
                                   ]),
                                   __mf_10("td", null, [
                                     __mf_12(_component_v_btn, {
@@ -1029,7 +1438,7 @@ return (_ctx, _cache) => {
                                       variant: "tonal",
                                       onClick: $event => (previewBuy(o))
                                     }, {
-                                      default: __mf_19(() => [...(_cache[36] || (_cache[36] = [
+                                      default: __mf_19(() => [...(_cache[56] || (_cache[56] = [
                                         __mf_11("买入", -1)
                                       ]))]),
                                       _: 1
@@ -1042,7 +1451,7 @@ return (_ctx, _cache) => {
                           _: 1
                         }),
                         (!marketData.value.asks.length)
-                          ? (__mf_15(), __mf_9("div", _hoisted_22, "无在售挂单"))
+                          ? (__mf_15(), __mf_9("div", _hoisted_32, "无在售挂单"))
                           : __mf_8("", true)
                       ]),
                       _: 1
@@ -1055,14 +1464,14 @@ return (_ctx, _cache) => {
                         }, {
                           default: __mf_19(() => [
                             __mf_12(_component_v_card_title, { class: "text-subtitle-2 py-2" }, {
-                              default: __mf_19(() => [...(_cache[38] || (_cache[38] = [
+                              default: __mf_19(() => [...(_cache[58] || (_cache[58] = [
                                 __mf_11("买单（bid）", -1)
                               ]))]),
                               _: 1
                             }),
                             __mf_12(_component_v_table, { density: "compact" }, {
                               default: __mf_19(() => [
-                                _cache[39] || (_cache[39] = __mf_10("thead", null, [
+                                _cache[59] || (_cache[59] = __mf_10("thead", null, [
                                   __mf_10("tr", null, [
                                     __mf_10("th", null, "价格"),
                                     __mf_10("th", null, "稀有度"),
@@ -1088,14 +1497,14 @@ return (_ctx, _cache) => {
                     __mf_12(_component_v_card, { variant: "outlined" }, {
                       default: __mf_19(() => [
                         __mf_12(_component_v_card_title, { class: "text-subtitle-2 py-2" }, {
-                          default: __mf_19(() => [...(_cache[40] || (_cache[40] = [
+                          default: __mf_19(() => [...(_cache[60] || (_cache[60] = [
                             __mf_11("近期成交", -1)
                           ]))]),
                           _: 1
                         }),
                         __mf_12(_component_v_table, { density: "compact" }, {
                           default: __mf_19(() => [
-                            _cache[41] || (_cache[41] = __mf_10("thead", null, [
+                            _cache[61] || (_cache[61] = __mf_10("thead", null, [
                               __mf_10("tr", null, [
                                 __mf_10("th", null, "时间"),
                                 __mf_10("th", null, "价格"),
@@ -1117,14 +1526,14 @@ return (_ctx, _cache) => {
                           _: 1
                         }),
                         (!marketData.value.recentTrades.length)
-                          ? (__mf_15(), __mf_9("div", _hoisted_23, " 该片稀有度暂无真实成交，挂价仅供参考 "))
+                          ? (__mf_15(), __mf_9("div", _hoisted_33, " 该片稀有度暂无真实成交，挂价仅供参考 "))
                           : __mf_8("", true)
                       ]),
                       _: 1
                     })
                   ], 64))
                 : (marketSearched.value)
-                  ? (__mf_15(), __mf_9("div", _hoisted_24, "未查到行情"))
+                  ? (__mf_15(), __mf_9("div", _hoisted_34, "未查到行情"))
                   : __mf_8("", true)
             ]),
             _: 1
@@ -1144,8 +1553,8 @@ return (_ctx, _cache) => {
                             class: "text-center pa-3"
                           }, {
                             default: __mf_19(() => [
-                              __mf_10("div", _hoisted_25, __mf_4(trades.value.count), 1),
-                              _cache[42] || (_cache[42] = __mf_10("div", { class: "text-caption" }, "成交笔数", -1))
+                              __mf_10("div", _hoisted_35, __mf_4(trades.value.count), 1),
+                              _cache[62] || (_cache[62] = __mf_10("div", { class: "text-caption" }, "成交笔数", -1))
                             ]),
                             _: 1
                           })
@@ -1159,8 +1568,8 @@ return (_ctx, _cache) => {
                             class: "text-center pa-3"
                           }, {
                             default: __mf_19(() => [
-                              __mf_10("div", _hoisted_26, __mf_4(fmt(trades.value.totalNet)), 1),
-                              _cache[43] || (_cache[43] = __mf_10("div", { class: "text-caption" }, "净收入", -1))
+                              __mf_10("div", _hoisted_36, __mf_4(fmt(trades.value.totalNet)), 1),
+                              _cache[63] || (_cache[63] = __mf_10("div", { class: "text-caption" }, "净收入", -1))
                             ]),
                             _: 1
                           })
@@ -1174,8 +1583,8 @@ return (_ctx, _cache) => {
                             class: "text-center pa-3"
                           }, {
                             default: __mf_19(() => [
-                              __mf_10("div", _hoisted_27, __mf_4(fmt(trades.value.totalFee)), 1),
-                              _cache[44] || (_cache[44] = __mf_10("div", { class: "text-caption" }, "手续费", -1))
+                              __mf_10("div", _hoisted_37, __mf_4(fmt(trades.value.totalFee)), 1),
+                              _cache[64] || (_cache[64] = __mf_10("div", { class: "text-caption" }, "手续费", -1))
                             ]),
                             _: 1
                           })
@@ -1188,7 +1597,7 @@ return (_ctx, _cache) => {
                 : __mf_8("", true),
               __mf_12(_component_v_table, { density: "compact" }, {
                 default: __mf_19(() => [
-                  _cache[45] || (_cache[45] = __mf_10("thead", null, [
+                  _cache[65] || (_cache[65] = __mf_10("thead", null, [
                     __mf_10("tr", null, [
                       __mf_10("th", null, "时间"),
                       __mf_10("th", null, "片名"),
@@ -1221,7 +1630,7 @@ return (_ctx, _cache) => {
                 class: "pa-4"
               }, {
                 default: __mf_19(() => [
-                  _cache[47] || (_cache[47] = __mf_10("div", { class: "text-subtitle-2 mb-3" }, "连接与同步", -1)),
+                  _cache[67] || (_cache[67] = __mf_10("div", { class: "text-subtitle-2 mb-3" }, "连接与同步", -1)),
                   __mf_12(_component_v_row, null, {
                     default: __mf_19(() => [
                       __mf_12(_component_v_col, {
@@ -1231,7 +1640,7 @@ return (_ctx, _cache) => {
                         default: __mf_19(() => [
                           __mf_12(_component_v_select, {
                             modelValue: syncInterval.value,
-                            "onUpdate:modelValue": _cache[4] || (_cache[4] = $event => ((syncInterval).value = $event)),
+                            "onUpdate:modelValue": _cache[13] || (_cache[13] = $event => ((syncInterval).value = $event)),
                             items: syncOptions,
                             "item-title": "label",
                             "item-value": "value",
@@ -1248,7 +1657,7 @@ return (_ctx, _cache) => {
                         class: "d-flex align-center"
                       }, {
                         default: __mf_19(() => [
-                          __mf_10("div", _hoisted_28, " API Key：" + __mf_4(status.value?.key_hint || '未读取') + "（自动从站点配置读取，不手填；日志脱敏） ", 1)
+                          __mf_10("div", _hoisted_38, " API Key：" + __mf_4(status.value?.key_hint || '未读取') + "（自动从站点配置读取，不手填；日志脱敏） ", 1)
                         ]),
                         _: 1
                       })
@@ -1256,11 +1665,11 @@ return (_ctx, _cache) => {
                     _: 1
                   }),
                   __mf_12(_component_v_divider, { class: "my-4" }),
-                  _cache[48] || (_cache[48] = __mf_10("div", { class: "text-subtitle-2 mb-2" }, "费率与基准价", -1)),
-                  _cache[49] || (_cache[49] = __mf_10("div", { class: "text-caption mb-2" }, "挂单手续费 5%（站点自动算挂牌价 = 实收 / 0.95）。以下为无市场样本时的建议价兜底基准。", -1)),
+                  _cache[68] || (_cache[68] = __mf_10("div", { class: "text-subtitle-2 mb-2" }, "费率与基准价", -1)),
+                  _cache[69] || (_cache[69] = __mf_10("div", { class: "text-caption mb-2" }, "挂单手续费 5%（站点自动算挂牌价 = 实收 / 0.95）。以下为无市场样本时的建议价兜底基准。", -1)),
                   __mf_12(_component_v_table, { density: "compact" }, {
                     default: __mf_19(() => [
-                      _cache[46] || (_cache[46] = __mf_10("thead", null, [
+                      _cache[66] || (_cache[66] = __mf_10("thead", null, [
                         __mf_10("tr", null, [
                           __mf_10("th", null, "稀有度"),
                           __mf_10("th", null, "基准价（魔力）")
@@ -1278,10 +1687,10 @@ return (_ctx, _cache) => {
                     _: 1
                   }),
                   __mf_12(_component_v_divider, { class: "my-4" }),
-                  _cache[50] || (_cache[50] = __mf_10("div", { class: "text-subtitle-2 mb-2" }, "站点参数（仅展示，插件不自动分解/转蛋）", -1)),
+                  _cache[70] || (_cache[70] = __mf_10("div", { class: "text-subtitle-2 mb-2" }, "站点参数（仅展示，插件不自动分解/转蛋）", -1)),
                   (cfg.value)
-                    ? (__mf_15(), __mf_9("div", _hoisted_29, " 分解灰燼：N " + __mf_4(cfg.value.decompose?.n) + " / R " + __mf_4(cfg.value.decompose?.r) + " / SR " + __mf_4(cfg.value.decompose?.sr) + " / SSR " + __mf_4(cfg.value.decompose?.ssr) + "； 开包成本 " + __mf_4(cfg.value.pack?.cost) + " 灰燼/次 ", 1))
-                    : (__mf_15(), __mf_9("div", _hoisted_30, "加载中…"))
+                    ? (__mf_15(), __mf_9("div", _hoisted_39, " 分解灰燼：N " + __mf_4(cfg.value.decompose?.n) + " / R " + __mf_4(cfg.value.decompose?.r) + " / SR " + __mf_4(cfg.value.decompose?.sr) + " / SSR " + __mf_4(cfg.value.decompose?.ssr) + "； 开包成本 " + __mf_4(cfg.value.pack?.cost) + " 灰燼/次 ", 1))
+                    : (__mf_15(), __mf_9("div", _hoisted_40, "加载中…"))
                 ]),
                 _: 1
               })
@@ -1293,14 +1702,14 @@ return (_ctx, _cache) => {
       }, 8, ["modelValue"]),
       __mf_12(_component_v_dialog, {
         modelValue: confirmVisible.value,
-        "onUpdate:modelValue": _cache[7] || (_cache[7] = $event => ((confirmVisible).value = $event)),
+        "onUpdate:modelValue": _cache[16] || (_cache[16] = $event => ((confirmVisible).value = $event)),
         "max-width": "520"
       }, {
         default: __mf_19(() => [
           __mf_12(_component_v_card, { class: "pa-4" }, {
             default: __mf_19(() => [
               __mf_12(_component_v_card_title, { class: "text-h6" }, {
-                default: __mf_19(() => [...(_cache[51] || (_cache[51] = [
+                default: __mf_19(() => [...(_cache[71] || (_cache[71] = [
                   __mf_11("挂单预览确认", -1)
                 ]))]),
                 _: 1
@@ -1311,31 +1720,31 @@ return (_ctx, _cache) => {
                     default: __mf_19(() => [
                       __mf_10("tbody", null, [
                         __mf_10("tr", null, [
-                          _cache[52] || (_cache[52] = __mf_10("td", null, "片名", -1)),
+                          _cache[72] || (_cache[72] = __mf_10("td", null, "片名", -1)),
                           __mf_10("td", null, __mf_4(confirmRow.value?.filmName), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[53] || (_cache[53] = __mf_10("td", null, "稀有度", -1)),
+                          _cache[73] || (_cache[73] = __mf_10("td", null, "稀有度", -1)),
                           __mf_10("td", null, __mf_4(confirmRow.value?.rarity), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[54] || (_cache[54] = __mf_10("td", null, "挂单张数", -1)),
+                          _cache[74] || (_cache[74] = __mf_10("td", null, "挂单张数", -1)),
                           __mf_10("td", null, __mf_4(confirmRow.value?.sellCount), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[55] || (_cache[55] = __mf_10("td", null, "建议单价（实收）", -1)),
+                          _cache[75] || (_cache[75] = __mf_10("td", null, "建议单价（实收）", -1)),
                           __mf_10("td", null, __mf_4(fmt(confirmPrice.value)), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[56] || (_cache[56] = __mf_10("td", null, "买家支付单价", -1)),
+                          _cache[76] || (_cache[76] = __mf_10("td", null, "买家支付单价", -1)),
                           __mf_10("td", null, __mf_4(fmt(buyerPrice.value)) + "（含5%手续费）", 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[57] || (_cache[57] = __mf_10("td", null, "预计实收合计", -1)),
+                          _cache[77] || (_cache[77] = __mf_10("td", null, "预计实收合计", -1)),
                           __mf_10("td", null, __mf_4(fmt(confirmRow.value?.sellCount * confirmPrice.value)), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[58] || (_cache[58] = __mf_10("td", null, "当前挂单占用", -1)),
+                          _cache[78] || (_cache[78] = __mf_10("td", null, "当前挂单占用", -1)),
                           __mf_10("td", null, __mf_4(myOrders.value?.total ?? '—') + " / 约61", 1)
                         ])
                       ])
@@ -1366,9 +1775,9 @@ return (_ctx, _cache) => {
                 default: __mf_19(() => [
                   __mf_12(_component_v_btn, {
                     variant: "text",
-                    onClick: _cache[6] || (_cache[6] = $event => (confirmVisible.value=false))
+                    onClick: _cache[15] || (_cache[15] = $event => (confirmVisible.value=false))
                   }, {
-                    default: __mf_19(() => [...(_cache[59] || (_cache[59] = [
+                    default: __mf_19(() => [...(_cache[79] || (_cache[79] = [
                       __mf_11("取消", -1)
                     ]))]),
                     _: 1
@@ -1378,7 +1787,7 @@ return (_ctx, _cache) => {
                     loading: pending.value,
                     onClick: doSell
                   }, {
-                    default: __mf_19(() => [...(_cache[60] || (_cache[60] = [
+                    default: __mf_19(() => [...(_cache[80] || (_cache[80] = [
                       __mf_11("确认挂单", -1)
                     ]))]),
                     _: 1
@@ -1394,42 +1803,42 @@ return (_ctx, _cache) => {
       }, 8, ["modelValue"]),
       __mf_12(_component_v_dialog, {
         modelValue: repriceVisible.value,
-        "onUpdate:modelValue": _cache[9] || (_cache[9] = $event => ((repriceVisible).value = $event)),
+        "onUpdate:modelValue": _cache[18] || (_cache[18] = $event => ((repriceVisible).value = $event)),
         "max-width": "520"
       }, {
         default: __mf_19(() => [
           __mf_12(_component_v_card, { class: "pa-4" }, {
             default: __mf_19(() => [
               __mf_12(_component_v_card_title, { class: "text-h6" }, {
-                default: __mf_19(() => [...(_cache[61] || (_cache[61] = [
+                default: __mf_19(() => [...(_cache[81] || (_cache[81] = [
                   __mf_11("撤单改价确认", -1)
                 ]))]),
                 _: 1
               }),
               __mf_12(_component_v_card_text, null, {
                 default: __mf_19(() => [
-                  _cache[67] || (_cache[67] = __mf_10("div", { class: "text-caption mb-2" }, "先撤下当前挂单，再按新价重新挂。不会自动撤单，需你确认。", -1)),
+                  _cache[87] || (_cache[87] = __mf_10("div", { class: "text-caption mb-2" }, "先撤下当前挂单，再按新价重新挂。不会自动撤单，需你确认。", -1)),
                   __mf_12(_component_v_table, { density: "compact" }, {
                     default: __mf_19(() => [
                       __mf_10("tbody", null, [
                         __mf_10("tr", null, [
-                          _cache[62] || (_cache[62] = __mf_10("td", null, "片名", -1)),
+                          _cache[82] || (_cache[82] = __mf_10("td", null, "片名", -1)),
                           __mf_10("td", null, __mf_4(repriceRow.value?.filmName), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[63] || (_cache[63] = __mf_10("td", null, "待撤订单", -1)),
+                          _cache[83] || (_cache[83] = __mf_10("td", null, "待撤订单", -1)),
                           __mf_10("td", null, __mf_4(repriceRow.value?.listedOrders?.length || 0) + " 张", 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[64] || (_cache[64] = __mf_10("td", null, "当前挂牌价", -1)),
+                          _cache[84] || (_cache[84] = __mf_10("td", null, "当前挂牌价", -1)),
                           __mf_10("td", null, __mf_4(fmt(repriceRow.value?.listedOrders?.[0]?.price)), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[65] || (_cache[65] = __mf_10("td", null, "新建议价（实收）", -1)),
+                          _cache[85] || (_cache[85] = __mf_10("td", null, "新建议价（实收）", -1)),
                           __mf_10("td", null, __mf_4(fmt(repriceRow.value?.suggestedPrice)), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[66] || (_cache[66] = __mf_10("td", null, "近期成交价", -1)),
+                          _cache[86] || (_cache[86] = __mf_10("td", null, "近期成交价", -1)),
                           __mf_10("td", null, __mf_4(repriceRow.value?.lastTradePrice ? fmt(repriceRow.value.lastTradePrice) : '无真实成交'), 1)
                         ])
                       ])
@@ -1443,9 +1852,9 @@ return (_ctx, _cache) => {
                 default: __mf_19(() => [
                   __mf_12(_component_v_btn, {
                     variant: "text",
-                    onClick: _cache[8] || (_cache[8] = $event => (repriceVisible.value=false))
+                    onClick: _cache[17] || (_cache[17] = $event => (repriceVisible.value=false))
                   }, {
-                    default: __mf_19(() => [...(_cache[68] || (_cache[68] = [
+                    default: __mf_19(() => [...(_cache[88] || (_cache[88] = [
                       __mf_11("取消", -1)
                     ]))]),
                     _: 1
@@ -1455,7 +1864,7 @@ return (_ctx, _cache) => {
                     loading: pending.value,
                     onClick: doReprice
                   }, {
-                    default: __mf_19(() => [...(_cache[69] || (_cache[69] = [
+                    default: __mf_19(() => [...(_cache[89] || (_cache[89] = [
                       __mf_11("确认撤单改价", -1)
                     ]))]),
                     _: 1
@@ -1471,14 +1880,14 @@ return (_ctx, _cache) => {
       }, 8, ["modelValue"]),
       __mf_12(_component_v_dialog, {
         modelValue: buyVisible.value,
-        "onUpdate:modelValue": _cache[11] || (_cache[11] = $event => ((buyVisible).value = $event)),
+        "onUpdate:modelValue": _cache[20] || (_cache[20] = $event => ((buyVisible).value = $event)),
         "max-width": "520"
       }, {
         default: __mf_19(() => [
           __mf_12(_component_v_card, { class: "pa-4" }, {
             default: __mf_19(() => [
               __mf_12(_component_v_card_title, { class: "text-h6" }, {
-                default: __mf_19(() => [...(_cache[70] || (_cache[70] = [
+                default: __mf_19(() => [...(_cache[90] || (_cache[90] = [
                   __mf_11("买入确认", -1)
                 ]))]),
                 _: 1
@@ -1496,23 +1905,23 @@ return (_ctx, _cache) => {
                     default: __mf_19(() => [
                       __mf_10("tbody", null, [
                         __mf_10("tr", null, [
-                          _cache[71] || (_cache[71] = __mf_10("td", null, "片名", -1)),
+                          _cache[91] || (_cache[91] = __mf_10("td", null, "片名", -1)),
                           __mf_10("td", null, __mf_4(buyRow.value?.filmName), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[72] || (_cache[72] = __mf_10("td", null, "稀有度 / 称号", -1)),
+                          _cache[92] || (_cache[92] = __mf_10("td", null, "稀有度 / 称号", -1)),
                           __mf_10("td", null, __mf_4(buyRow.value?.rarity) + " / " + __mf_4(buyRow.value?.title || '—'), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[73] || (_cache[73] = __mf_10("td", null, "花费（魔力）", -1)),
-                          __mf_10("td", _hoisted_31, __mf_4(fmt(buyRow.value?.price)), 1)
+                          _cache[93] || (_cache[93] = __mf_10("td", null, "花费（魔力）", -1)),
+                          __mf_10("td", _hoisted_41, __mf_4(fmt(buyRow.value?.price)), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[74] || (_cache[74] = __mf_10("td", null, "近期成交价", -1)),
+                          _cache[94] || (_cache[94] = __mf_10("td", null, "近期成交价", -1)),
                           __mf_10("td", null, __mf_4(buyCompare.value ? fmt(buyCompare.value) : '无真实成交'), 1)
                         ]),
                         __mf_10("tr", null, [
-                          _cache[77] || (_cache[77] = __mf_10("td", null, "价格提示", -1)),
+                          _cache[97] || (_cache[97] = __mf_10("td", null, "价格提示", -1)),
                           __mf_10("td", null, [
                             (buyRow.value?.aboveLastTrade)
                               ? (__mf_15(), __mf_7(_component_v_chip, {
@@ -1520,7 +1929,7 @@ return (_ctx, _cache) => {
                                   size: "x-small",
                                   color: "warning"
                                 }, {
-                                  default: __mf_19(() => [...(_cache[75] || (_cache[75] = [
+                                  default: __mf_19(() => [...(_cache[95] || (_cache[95] = [
                                     __mf_11("高于最近成交，注意虚高", -1)
                                   ]))]),
                                   _: 1
@@ -1531,12 +1940,12 @@ return (_ctx, _cache) => {
                                     size: "x-small",
                                     color: "success"
                                   }, {
-                                    default: __mf_19(() => [...(_cache[76] || (_cache[76] = [
+                                    default: __mf_19(() => [...(_cache[96] || (_cache[96] = [
                                       __mf_11("低于/等于成交", -1)
                                     ]))]),
                                     _: 1
                                   }))
-                                : (__mf_15(), __mf_9("span", _hoisted_32, "无成交参考"))
+                                : (__mf_15(), __mf_9("span", _hoisted_42, "无成交参考"))
                           ])
                         ])
                       ])
@@ -1544,7 +1953,7 @@ return (_ctx, _cache) => {
                     _: 1
                   }),
                   (buyRow.value?.retiredHint)
-                    ? (__mf_15(), __mf_9("div", _hoisted_33, " 该片可能已缴交退场，缴交后只能从市场买回。 "))
+                    ? (__mf_15(), __mf_9("div", _hoisted_43, " 该片可能已缴交退场，缴交后只能从市场买回。 "))
                     : __mf_8("", true)
                 ]),
                 _: 1
@@ -1553,9 +1962,9 @@ return (_ctx, _cache) => {
                 default: __mf_19(() => [
                   __mf_12(_component_v_btn, {
                     variant: "text",
-                    onClick: _cache[10] || (_cache[10] = $event => (buyVisible.value=false))
+                    onClick: _cache[19] || (_cache[19] = $event => (buyVisible.value=false))
                   }, {
-                    default: __mf_19(() => [...(_cache[78] || (_cache[78] = [
+                    default: __mf_19(() => [...(_cache[98] || (_cache[98] = [
                       __mf_11("取消", -1)
                     ]))]),
                     _: 1
@@ -1565,8 +1974,287 @@ return (_ctx, _cache) => {
                     loading: pending.value,
                     onClick: doBuy
                   }, {
-                    default: __mf_19(() => [...(_cache[79] || (_cache[79] = [
+                    default: __mf_19(() => [...(_cache[99] || (_cache[99] = [
                       __mf_11("确认买入", -1)
+                    ]))]),
+                    _: 1
+                  }, 8, ["loading"])
+                ]),
+                _: 1
+              })
+            ]),
+            _: 1
+          })
+        ]),
+        _: 1
+      }, 8, ["modelValue"]),
+      __mf_12(_component_v_dialog, {
+        modelValue: detailVisible.value,
+        "onUpdate:modelValue": _cache[22] || (_cache[22] = $event => ((detailVisible).value = $event)),
+        "max-width": "640",
+        scrollable: ""
+      }, {
+        default: __mf_19(() => [
+          __mf_12(_component_v_card, {
+            class: "pa-4",
+            "min-height": "300"
+          }, {
+            default: __mf_19(() => [
+              __mf_12(_component_v_card_title, { class: "text-h6 d-flex align-center" }, {
+                default: __mf_19(() => [
+                  __mf_11(__mf_4(detailRow.value?.filmName) + " ", 1),
+                  __mf_12(_component_v_chip, {
+                    size: "x-small",
+                    class: "ml-2",
+                    variant: "tonal",
+                    color: rarityColor(detailRow.value?.rarity)
+                  }, {
+                    default: __mf_19(() => [
+                      __mf_11(__mf_4(detailRow.value?.rarity), 1)
+                    ]),
+                    _: 1
+                  }, 8, ["color"]),
+                  __mf_12(_component_v_spacer),
+                  __mf_12(_component_v_btn, {
+                    icon: "mdi-close",
+                    size: "small",
+                    variant: "text",
+                    onClick: _cache[21] || (_cache[21] = $event => (detailVisible.value=false))
+                  })
+                ]),
+                _: 1
+              }),
+              __mf_12(_component_v_card_text, null, {
+                default: __mf_19(() => [
+                  __mf_10("div", _hoisted_44, [
+                    __mf_11(__mf_4(detailRow.value?.title || '') + " ", 1),
+                    (detailRow.value?.year)
+                      ? (__mf_15(), __mf_9(__mf_5, { key: 0 }, [
+                          __mf_11("· " + __mf_4(detailRow.value.year), 1)
+                        ], 64))
+                      : __mf_8("", true)
+                  ]),
+                  (detailLoading.value)
+                    ? (__mf_15(), __mf_9("div", _hoisted_45, [
+                        __mf_12(_component_v_progress_circular, {
+                          indeterminate: "",
+                          color: "primary"
+                        }),
+                        _cache[100] || (_cache[100] = __mf_10("div", { class: "text-caption mt-3 text-medium-emphasis" }, "查询该片行情中（站点限流约需 1~2 秒）…", -1))
+                      ]))
+                    : (detailData.value)
+                      ? (__mf_15(), __mf_9(__mf_5, { key: 1 }, [
+                          __mf_12(_component_v_row, { class: "mb-3" }, {
+                            default: __mf_19(() => [
+                              __mf_12(_component_v_col, { cols: "4" }, {
+                                default: __mf_19(() => [
+                                  __mf_12(_component_v_card, {
+                                    variant: "tonal",
+                                    class: "text-center pa-2"
+                                  }, {
+                                    default: __mf_19(() => [
+                                      __mf_10("div", _hoisted_46, __mf_4(fmt(detailData.value.lowestAsk)), 1),
+                                      _cache[101] || (_cache[101] = __mf_10("div", { class: "text-caption" }, "最低挂价", -1))
+                                    ]),
+                                    _: 1
+                                  })
+                                ]),
+                                _: 1
+                              }),
+                              __mf_12(_component_v_col, { cols: "4" }, {
+                                default: __mf_19(() => [
+                                  __mf_12(_component_v_card, {
+                                    variant: "tonal",
+                                    class: "text-center pa-2"
+                                  }, {
+                                    default: __mf_19(() => [
+                                      __mf_10("div", _hoisted_47, __mf_4(detailData.value.hasRealTrades ? fmt(detailData.value.lastTradePrice) : '无'), 1),
+                                      _cache[102] || (_cache[102] = __mf_10("div", { class: "text-caption" }, "近期成交价", -1))
+                                    ]),
+                                    _: 1
+                                  })
+                                ]),
+                                _: 1
+                              }),
+                              __mf_12(_component_v_col, { cols: "4" }, {
+                                default: __mf_19(() => [
+                                  __mf_12(_component_v_card, {
+                                    variant: "tonal",
+                                    class: "text-center pa-2"
+                                  }, {
+                                    default: __mf_19(() => [
+                                      __mf_10("div", _hoisted_48, __mf_4(detailData.value.totalOrders ?? '—'), 1),
+                                      _cache[103] || (_cache[103] = __mf_10("div", { class: "text-caption" }, "挂单总数", -1))
+                                    ]),
+                                    _: 1
+                                  })
+                                ]),
+                                _: 1
+                              })
+                            ]),
+                            _: 1
+                          }),
+                          _cache[108] || (_cache[108] = __mf_10("div", { class: "text-subtitle-2 mb-1" }, "在售挂单（ask）", -1)),
+                          __mf_12(_component_v_table, {
+                            density: "compact",
+                            class: "mb-3"
+                          }, {
+                            default: __mf_19(() => [
+                              _cache[106] || (_cache[106] = __mf_10("thead", null, [
+                                __mf_10("tr", null, [
+                                  __mf_10("th", null, "价格"),
+                                  __mf_10("th", null, "稀有度"),
+                                  __mf_10("th", null, "称号"),
+                                  __mf_10("th", null, "对比成交")
+                                ])
+                              ], -1)),
+                              __mf_10("tbody", null, [
+                                (__mf_15(true), __mf_9(__mf_5, null, __mf_16((detailData.value.asks || []).slice(0, 8), (o, i) => {
+                                  return (__mf_15(), __mf_9("tr", { key: i }, [
+                                    __mf_10("td", null, __mf_4(fmt(o.price)), 1),
+                                    __mf_10("td", null, __mf_4(o.rarity), 1),
+                                    __mf_10("td", null, __mf_4(o.title || '—'), 1),
+                                    __mf_10("td", null, [
+                                      (o.aboveLastTrade)
+                                        ? (__mf_15(), __mf_7(_component_v_chip, {
+                                            key: 0,
+                                            size: "x-small",
+                                            color: "warning",
+                                            variant: "tonal"
+                                          }, {
+                                            default: __mf_19(() => [...(_cache[104] || (_cache[104] = [
+                                              __mf_11("高于成交", -1)
+                                            ]))]),
+                                            _: 1
+                                          }))
+                                        : (detailData.value.hasRealTrades)
+                                          ? (__mf_15(), __mf_7(_component_v_chip, {
+                                              key: 1,
+                                              size: "x-small",
+                                              color: "success",
+                                              variant: "tonal"
+                                            }, {
+                                              default: __mf_19(() => [...(_cache[105] || (_cache[105] = [
+                                                __mf_11("≤成交", -1)
+                                              ]))]),
+                                              _: 1
+                                            }))
+                                          : (__mf_15(), __mf_9("span", _hoisted_49, "无参考"))
+                                    ])
+                                  ]))
+                                }), 128))
+                              ])
+                            ]),
+                            _: 1
+                          }),
+                          (!(detailData.value.asks || []).length)
+                            ? (__mf_15(), __mf_9("div", _hoisted_50, "无在售挂单"))
+                            : __mf_8("", true),
+                          _cache[109] || (_cache[109] = __mf_10("div", { class: "text-subtitle-2 mb-1" }, "近期成交", -1)),
+                          ((detailData.value.recentTrades || []).length)
+                            ? (__mf_15(), __mf_7(_component_v_table, {
+                                key: 1,
+                                density: "compact"
+                              }, {
+                                default: __mf_19(() => [
+                                  _cache[107] || (_cache[107] = __mf_10("thead", null, [
+                                    __mf_10("tr", null, [
+                                      __mf_10("th", null, "时间"),
+                                      __mf_10("th", null, "价格"),
+                                      __mf_10("th", null, "称号")
+                                    ])
+                                  ], -1)),
+                                  __mf_10("tbody", null, [
+                                    (__mf_15(true), __mf_9(__mf_5, null, __mf_16(detailData.value.recentTrades.slice(0, 8), (t, i) => {
+                                      return (__mf_15(), __mf_9("tr", { key: i }, [
+                                        __mf_10("td", _hoisted_51, __mf_4(t.tradedAt), 1),
+                                        __mf_10("td", null, __mf_4(fmt(t.price)), 1),
+                                        __mf_10("td", null, __mf_4(t.title || '—'), 1)
+                                      ]))
+                                    }), 128))
+                                  ])
+                                ]),
+                                _: 1
+                              }))
+                            : (__mf_15(), __mf_9("div", _hoisted_52, "该片稀有度暂无真实成交"))
+                        ], 64))
+                      : (__mf_15(), __mf_9("div", _hoisted_53, "未查到该片行情"))
+                ]),
+                _: 1
+              })
+            ]),
+            _: 1
+          })
+        ]),
+        _: 1
+      }, 8, ["modelValue"]),
+      __mf_12(_component_v_dialog, {
+        modelValue: cancelVisible.value,
+        "onUpdate:modelValue": _cache[24] || (_cache[24] = $event => ((cancelVisible).value = $event)),
+        "max-width": "460"
+      }, {
+        default: __mf_19(() => [
+          __mf_12(_component_v_card, { class: "pa-4" }, {
+            default: __mf_19(() => [
+              __mf_12(_component_v_card_title, { class: "text-h6" }, {
+                default: __mf_19(() => [...(_cache[110] || (_cache[110] = [
+                  __mf_11("撤单确认", -1)
+                ]))]),
+                _: 1
+              }),
+              __mf_12(_component_v_card_text, null, {
+                default: __mf_19(() => [
+                  __mf_12(_component_v_table, { density: "compact" }, {
+                    default: __mf_19(() => [
+                      __mf_10("tbody", null, [
+                        __mf_10("tr", null, [
+                          _cache[111] || (_cache[111] = __mf_10("td", null, "片名", -1)),
+                          __mf_10("td", null, __mf_4(cancelRow.value?.filmName), 1)
+                        ]),
+                        __mf_10("tr", null, [
+                          _cache[112] || (_cache[112] = __mf_10("td", null, "稀有度 / 称号", -1)),
+                          __mf_10("td", null, __mf_4(cancelRow.value?.rarity) + " / " + __mf_4(cancelRow.value?.title || '—'), 1)
+                        ]),
+                        __mf_10("tr", null, [
+                          _cache[113] || (_cache[113] = __mf_10("td", null, "当前挂价", -1)),
+                          __mf_10("td", null, __mf_4(fmt(cancelRow.value?.price)), 1)
+                        ]),
+                        __mf_10("tr", null, [
+                          _cache[114] || (_cache[114] = __mf_10("td", null, "订单号", -1)),
+                          __mf_10("td", _hoisted_54, __mf_4(cancelRow.value?.orderId), 1)
+                        ])
+                      ])
+                    ]),
+                    _: 1
+                  }),
+                  __mf_12(_component_v_alert, {
+                    type: "warning",
+                    variant: "tonal",
+                    class: "mt-3",
+                    density: "compact",
+                    text: "撤下后卡回到库存，如需再卖请到「重复卡挂单」重新挂单。"
+                  })
+                ]),
+                _: 1
+              }),
+              __mf_12(_component_v_card_actions, { class: "justify-end" }, {
+                default: __mf_19(() => [
+                  __mf_12(_component_v_btn, {
+                    variant: "text",
+                    onClick: _cache[23] || (_cache[23] = $event => (cancelVisible.value=false))
+                  }, {
+                    default: __mf_19(() => [...(_cache[115] || (_cache[115] = [
+                      __mf_11("取消", -1)
+                    ]))]),
+                    _: 1
+                  }),
+                  __mf_12(_component_v_btn, {
+                    color: "warning",
+                    loading: pending.value,
+                    onClick: doCancel
+                  }, {
+                    default: __mf_19(() => [...(_cache[116] || (_cache[116] = [
+                      __mf_11("确认撤单", -1)
                     ]))]),
                     _: 1
                   }, 8, ["loading"])
@@ -1581,7 +2269,7 @@ return (_ctx, _cache) => {
       }, 8, ["modelValue"]),
       __mf_12(_component_v_snackbar, {
         modelValue: toast.value.show,
-        "onUpdate:modelValue": _cache[12] || (_cache[12] = $event => ((toast.value.show) = $event)),
+        "onUpdate:modelValue": _cache[25] || (_cache[25] = $event => ((toast.value.show) = $event)),
         color: toast.value.color,
         timeout: "3500",
         location: "bottom"
@@ -1598,6 +2286,6 @@ return (_ctx, _cache) => {
 }
 
 };
-const Workbench = /*#__PURE__*/_export_sfc(_sfc_main, [['__scopeId',"data-v-063ab27f"]]);
+const Workbench = /*#__PURE__*/_export_sfc(_sfc_main, [['__scopeId',"data-v-c6241377"]]);
 
 export { Workbench as W, __mf_15 as _, __mf_7 as a, __mf_13 as b, __mf_0 as c };

@@ -1,4 +1,4 @@
-import { _ as __mf_15, a as __mf_7, W as Workbench } from './Workbench-BG5eNb1e.js';
+import { _ as __mf_15, a as __mf_7, W as Workbench } from './Workbench-DCY15UYV.js';
 
 const _sfc_main = {
   __name: 'Page',

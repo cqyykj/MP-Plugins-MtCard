@@ -1,9 +1,9 @@
 {
   "MtCardManager": {
     "name": "MTeam 卡片管家",
-    "description": "M-Team 收藏卡管家：总览(稀有度分布) / 重复卡挂单(三价对照防扫) / 全市场行情(免搜索直出+排序) / 市场行情(手动确认买卡) / 我的成交 / 设置。只用 API Key，不用 Cookie。",
+    "description": "M-Team 收藏卡管家：总览(稀有度分布) / 重复卡挂单(三价对照防扫) / 我的挂单(逐张撤单) / 全市场行情(免搜索直出+详情弹窗) / 市场行情(手动确认买卡) / 我的成交 / 设置。只用 API Key，不用 Cookie。",
     "labels": "卡片,PT,魔力争霸",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "icon": "https://kp.m-team.cc/favicon.ico",
     "author": "cqyykj",
     "level": 1,
